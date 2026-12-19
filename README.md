@@ -22,6 +22,7 @@ I realized a long answer has maybe 100 points, and only about 15 actually solve 
 - For each point it asks one question: does this help with what you asked this time? If not, cut it.
 - It keeps the answer and 3 to 5 main points, plus dates, numbers and risks that would change your decision.
 - It keeps every source tag. If it drops them, Claude starts making things up.
+- It keeps each line to about half the terminal width, one idea per line. When a line fills the whole screen, my eyes have to sweep all the way back to the left every line. Half-width lines read much faster for me.
 - The last line lists what got cut, so you can still ask for it.
 - The target is 1/4 to 1/3 of the original. If the result is still over half, it cuts another round.
 
