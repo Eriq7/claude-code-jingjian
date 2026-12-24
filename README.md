@@ -22,7 +22,7 @@ I realized a long answer has maybe 100 points, and only about 15 actually solve 
 - For each point it asks one question: does this help with what you asked this time? If not, cut it.
 - It keeps the answer and 3 to 5 main points, plus dates, numbers and risks that would change your decision.
 - It keeps every source tag. If it drops them, Claude starts making things up.
-- It keeps each line to about half the terminal width, one idea per line. When a line fills the whole screen, my eyes have to sweep all the way back to the left every line. Half-width lines read much faster for me.
+- It splits long sentences, one idea per line.
 - The last line lists what got cut, so you can still ask for it.
 - The target is 1/4 to 1/3 of the original. If the result is still over half, it cuts another round.
 
@@ -35,6 +35,20 @@ git clone https://github.com/Eriq7/claude-code-jingjian.git
 mkdir -p ~/.claude/skills/jingjian
 cp claude-code-jingjian/jingjian/SKILL.md ~/.claude/skills/jingjian/
 ```
+
+## Half-width lines
+
+When a line fills the whole screen, my eyes have to sweep all the way back to the left every line. Half-width lines read much faster for me.
+
+I used to have a rule for this in the skill (about 35 Chinese characters per line), but Claude often went over it. Claude Code has an official setting that wraps the lines for you, so I use that now. Add this to `~/.claude/settings.json`:
+
+```json
+{
+  "maxProseWidth": 75
+}
+```
+
+75 is half of my 150-column terminal, so use half of yours (the minimum is 40). It works on all of Claude's answers, not just this skill. Tables and code blocks keep the full width. You need Claude Code v2.1.282 or later.
 
 ## Use
 

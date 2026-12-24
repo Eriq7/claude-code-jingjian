@@ -35,7 +35,7 @@ There are two ways to fail. Cut too little, and you've barely changed anything. 
    If you're not sure about a point, ask: "If I cut this, would the user make the wrong call or fail to follow?" If yes, keep it. If no, cut it.
 3. **Rewrite**:
    - The first sentence gives the conclusion.
-   - **Keep each line to about half the terminal width** (about 70 characters, or about 35 Chinese characters, in a 150-column terminal). Split long sentences into short lines, one idea per line. But if an idea fits in half a line, keep it on one line; don't break early. Code blocks and tables are exempt.
+   - Split long sentences, one idea per line. Don't count characters or break lines by hand to control the width. Claude Code's `maxProseWidth` setting handles that.
    - Every fact you keep keeps its source tag exactly as it was ("(source: ...)", "(my guess)"). Cutting is no reason to drop tags. Without them, you can't tell what was looked up from what was guessed.
    - Let the content pick the format: a list for things that are parallel, a table when the same structure repeats 3 or more times, short sentences for cause and effect. Don't squeeze it into a string of fragments. Fragments are harder to read than the original.
    - Keep logic words (because, so, but, unless). Drop filler transitions ("next, let's look at...").
