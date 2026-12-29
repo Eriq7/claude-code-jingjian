@@ -52,9 +52,15 @@ I used to have a rule for this in the skill (about 35 Chinese characters per lin
 
 ## Use
 
-When an answer is too long, type `/jingjian` and it cuts down the last answer. You can add a note to narrow it, like `/jingjian just the conclusion`.
+When an answer is too long, just say so: "make it shorter", "too long", "why are you telling me all this". Claude runs the skill on its last answer.
 
-It only runs when you type `/jingjian` (it's set with `disable-model-invocation: true`), because most answers don't need it.
+You can still type `/jingjian`, and add a note to narrow it, like `/jingjian just the conclusion`.
+
+It doesn't run when you only add "keep it short" to a new question, when you want a file or an email shortened, or when you say you don't understand.
+
+I tested the Chinese version on Opus 5.6, mostly with real messages from my own chats. It ran 30 out of 30 times when it should, and 0 out of 15 when it shouldn't. The English version got all 13 prompts right in a smaller test.
+
+If you only want it when you type it, add `disable-model-invocation: true` to the block at the top of `SKILL.md`.
 
 ## 中文版
 

@@ -1,8 +1,7 @@
 ---
 name: jingjian
-description: Cut the last answer that was too long down to about 1/4 to 1/3. Keep only the points that help with what the user asked this time, keep every source tag as it was, and list what got cut at the end so the user can ask for it. Use when the answer is easy to understand but too long. If it's hard to understand, use /wait-what instead. Only use when the user manually types /jingjian.
+description: Cut your last answer down to about 1/4 to 1/3 when it was too long. Keep only the points that help with what the user asked this time, keep every source tag as it was, and list what got cut at the end so the user can ask for it. When the user says your last answer is too long or says too much, or wants something that's already in it but shorter, call this skill before you reply instead of trimming by feel. Typical messages are "make it shorter", "tl;dr", "too long, I'm not reading all that", "why are you telling me all this", "I don't need all that, one sentence is enough" and "just tell me the conclusion in three sentences". It still counts when it's phrased as a question ("shorter please, so what's the conclusion and why?") or comes with a follow-up ("that's way too much, just answer these two things"). Don't use it when the user isn't complaining about your last answer and only adds "keep it short" to a new question or task (just write the new answer short), when the thing to shorten is a file, draft, email, prompt, skill or page rather than your answer, or when the user says they don't understand (that's /wait-what).
 argument-hint: "[optional: which answer, or which part, e.g. \"just the conclusion\"]"
-disable-model-invocation: true
 ---
 
 # Jingjian: keep only the points that help this time
@@ -15,8 +14,9 @@ There are two ways to fail. Cut too little, and you've barely changed anything. 
 
 ## What to cut down
 
-- No argument: the last assistant answer before this call. If there isn't one, say so in one sentence.
-- With an argument: use it to find the target ("the one about X") or narrow the scope ("just the conclusion"). Drop anything outside that scope.
+- No scope given: your last answer before the user's message. If there isn't one, say so in one sentence.
+- Scope given (an argument after `/jingjian`, or something in the user's message): use it to find the target ("the one about X") or narrow the scope ("just the conclusion", "one sentence is enough"). Drop anything outside that scope.
+- The same message also asks something else: give the cut-down version first, then answer the rest, and keep that part short too.
 
 ## Steps
 
